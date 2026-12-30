@@ -4,7 +4,7 @@
 (monitoring & analytics: subnet health, emissions, rankings, consensus anomalies).
 Submission deadline 2027-01-19 23:59 UTC+8 (HackQuest).
 
-**Live demo:** https://qinglongghw.github.io/subnetpulse/ · **Demo video:** `demo.mp4` · **Pitch:** `docs/pitch.md`
+**Live demo:** https://qinglongghw.github.io/bittensor-subnetpulse/ · **Demo video:** `demo.mp4` · **Pitch:** `docs/pitch.md`
 
 ## Problem
 Subnet operators, miners and validators can see raw metagraph tables, but not
