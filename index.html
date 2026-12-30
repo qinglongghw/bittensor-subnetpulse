@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubnetPulse — Bittensor subnet health monitor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#e8ecf8}main{max-width:960px;margin:auto;padding:24px}h1{margin:.2em 0}.sub{color:#9fb0d8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.card{background:#151c33;border:1px solid #26325c;border-radius:12px;padding:14px}.big{font-size:32px;font-weight:700}textarea{width:100%;height:130px;background:#0e1530;color:#e8ecf8;border:1px solid #26325c;border-radius:10px;padding:10px;box-sizing:border-box}button{background:#4f7cff;color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;margin:8px 8px 8px 0}li{margin:4px 0}code{color:#9fd0ff}</style></head>
+<body><main><h1>SubnetPulse</h1><p class="sub">Bittensor subnet health, emissions concentration &amp; consensus anomalies — paste a metagraph JSON export (Taostats shape) or use the built-in sample. Runs fully in your browser, no keys, no cost.</p>
+<textarea id="input" placeholder='[{"uid":0,"validator_permit":true,"trust":0.95,...}]'></textarea>
+<div><button id="sample">Load sample &amp; analyze</button><button id="run">Analyze pasted JSON</button><button id="copy">Copy Markdown report</button></div>
+<div class="grid" id="cards"></div><h2>Anomalies</h2><ul id="anomalies"></ul><h2>Deregistration watchlist</h2><ul id="risk"></ul>
+<p class="sub">Health score = validator trust 25% · consensus 20% · incentive spread 20% · active miners 15% · stake spread 10% · safety 10%.</p></main>
+<script type="module">
+import {analyze,toMarkdown} from './src/analyze.js';
+let report='';
+function render(data){const r=analyze(data);report=toMarkdown(r);
+ document.getElementById('cards').innerHTML=[['Health',r.healthScore+'/100'],['Neurons',r.neuronCount],['Validators',r.validatorCount],['Miners',r.minerCount],['Top miner share',(r.topMinerShare*100).toFixed(1)+'%'],['Incentive HHI',r.minerIncentiveHHI.toFixed(3)]].map(([k,v])=>`<div class="card"><div>${k}</div><div class="big">${v}</div></div>`).join('');
+ document.getElementById('anomalies').innerHTML=r.anomalies.map(a=>`<li><code>${a.type}</code> ${a.detail}</li>`).join('')||'<li>None</li>';
+ document.getElementById('risk').innerHTML=r.deregRisk.map(n=>`<li>UID ${n.uid} — incentive ${n.incentive.toFixed(4)}${n.inDanger?' ⚠ in_danger':''}</li>`).join('');}
+document.getElementById('sample').onclick=async()=>{const d=await(await fetch('./samples/sample-metagraph.json')).json();document.getElementById('input').value=JSON.stringify(d);render(d)};
+document.getElementById('run').onclick=()=>{try{render(JSON.parse(document.getElementById('input').value))}catch(e){alert(e.message)}};
+document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(report);
+document.getElementById('sample').click();
+</script></body></html>

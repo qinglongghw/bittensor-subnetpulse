@@ -1,0 +1,1 @@
+{"description":"Bittensor subnet health, emissions concentration and consensus anomaly monitor","name":"subnetpulse","scripts":{"demo":"node src/cli.js samples/sample-metagraph.json --netuid 1","test":"node test/analyze.test.mjs"},"type":"module","version":"1.0.0"}
